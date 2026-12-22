@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <!-- 네이버 서치어드바이저 인증 -->
+  <meta name="naver-site-verification" content="ffed1a522584e304d32ad4a3a3d73a4c94f9da66" />
+
+
+  <title>roomplantlab | 초보 식집사를 위한 식물 관리 연구소</title>
+
+  <meta name="description"
+        content="식물 키우기가 처음이라면 roomplantlab에서 시작하세요. 실내 식물 도감, 증상별 해결 가이드, 물주기와 분갈이 방법, 무료 식물 전자책을 제공합니다.">
+
+  <meta name="robots" content="index,follow">
+
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="canonical"
+        href="https://roomplantlab.github.io/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+
+  <meta property="og:site_name"
+        content="roomplantlab">
+
+  <meta property="og:title"
+        content="roomplantlab | 우리 집 식물 관리 연구소">
+
+  <meta property="og:description"
+        content="식물 도감부터 증상별 해결 방법까지, 초보 식집사를 위한 식물 관리 연구소">
+
+  <meta property="og:url"
+        content="https://roomplantlab.github.io/">
+
+  <meta property="og:image"
+        content="https://roomplantlab.github.io/roomplantlab-web/assets/hero.webp">
+
+  <meta property="og:locale" content="ko_KR">
+
+  <!-- 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://roomplantlab.github.io/#organization",
+        "name": "roomplantlab",
+        "url": "https://roomplantlab.github.io/",
+        "description": "초보 식집사를 위한 실내 식물 관리 정보와 성장 기록을 제공하는 식물 연구소",
+        "sameAs": [
+          "https://www.instagram.com/roomplantlab/",
+          "https://www.youtube.com/@room_plant_lab"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://roomplantlab.github.io/#website",
+        "url": "https://roomplantlab.github.io/",
+        "name": "roomplantlab",
+        "inLanguage": "ko-KR",
+        "publisher": {
+          "@id": "https://roomplantlab.github.io/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://roomplantlab.github.io/#webpage",
+        "url": "https://roomplantlab.github.io/",
+        "name": "초보 식집사를 위한 식물 관리 연구소",
+        "inLanguage": "ko-KR",
+        "isPartOf": {
+          "@id": "https://roomplantlab.github.io/#website"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+
+    @font-face {
+      font-family: "Pretendard Variable";
+      src: url("/roomplantlab-web/assets/PretendardVariable.woff2")
+           format("woff2");
+      font-weight: 45 920;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --primary: #3182f6;
+      --primary-hover: #2272eb;
+      --blue-dark: #1b64da;
+      --blue-soft: #e8f3ff;
+      --ink: #191f28;
+      --body: #4e5968;
+      --muted: #6b7684;
+      --surface: #f2f4f6;
+      --border: #e5e8eb;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard Variable", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #8ac0ff;
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .logo svg {
+      width: 26px;
+      height: 26px;
+      color: var(--primary);
+    }
+
+    .header-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border-radius: 10px;
+      padding: 10px 15px;
+    }
+
+    .hero {
+      margin-top: 32px;
+      padding: 64px 52px;
+      border-radius: 28px;
+      background-color: #ebf4ff;
+      background-image:
+        linear-gradient(
+          90deg,
+          #ebf4ff 0%,
+          #ebf4ff 35%,
+          rgba(235,244,255,0) 78%
+        ),
+        url("/roomplantlab-web/assets/hero.webp");
+      background-position: center;
+      background-size: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--blue-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      margin: 16px 0 28px;
+      color: var(--body);
+      font-size: 17px;
+      max-width: 430px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 26px;
+      color: var(--white);
+      background: var(--primary);
+      border-radius: 15px;
+      font-size: 17px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .primary-button:hover {
+      background: var(--primary-hover);
+    }
+
+    .section {
+      margin-top: 56px;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: 25px;
+      font-weight: 750;
+      letter-spacing: -0.7px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: block;
+      padding: 28px;
+      border-radius: 20px;
+      background: var(--surface);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      background: var(--blue-soft);
+      transform: translateY(-3px);
+    }
+
+    .card-label {
+      color: var(--blue-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin: 8px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .card p {
+      color: var(--body);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .card-link {
+      color: var(--blue-dark);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .sns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sns a {
+      background: var(--surface);
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 680px) {
+
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .header-inner {
+        min-height: 62px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .header-link {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+
+      .hero {
+        margin-top: 20px;
+        padding: 32px 24px 36px;
+        border-radius: 22px;
+        background-image:
+          linear-gradient(
+            90deg,
+            rgba(235,244,255,0.98),
+            rgba(235,244,255,0.78)
+          ),
+          url("/roomplantlab-web/assets/hero.webp");
+        background-position: 65% center;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .primary-button {
+        width: 100%;
+      }
+
+      .section {
+        margin-top: 40px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 16px;
+      }
+
+      .card h3 {
+        font-size: 19px;
+      }
+
+      .sns a {
+        flex: 1;
+        text-align: center;
+        font-size: 14px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-inner">
+
+      <a href="/" class="logo">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+
+          <path d="M12 22V12"/>
+          <path d="M12 12C4 12 3 7 3 3C8 3 12 5 12 12Z"/>
+          <path d="M12 16C20 16 21 11 21 7C16 7 12 9 12 16Z"/>
+
+        </svg>
+
+        <div>roomplant<span>lab</span></div>
+
+      </a>
+
+      <a href="/roomplantlab-web/" class="header-link">
+        시작하기
+      </a>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+
+      <span class="badge">ROOM PLANT LAB</span>
+
+      <h1>
+        우리 집 식물,<br>
+        더 건강하게 키워요
+      </h1>
+
+      <p>
+        식물 이름부터 물주기, 잎이 노랗게 변하는 이유와
+        분갈이 방법까지 한곳에서 확인하세요.
+      </p>
+
+      <a href="/roomplantlab-web/" class="primary-button">
+        식물 관리 시작하기 →
+      </a>
+
+    </section>
+
+    <section class="section">
+
+      <h2>어떤 도움이 필요하세요?</h2>
+
+      <p class="section-description">
+        초보 식집사를 위한 식물 관리 정보를 만나보세요.
+      </p>
+
+      <div class="card-grid">
+
+        <a href="/roomplantlab-web/catalog.html" class="card">
+
+          <span class="card-label">PLANT ENCYCLOPEDIA</span>
+
+          <h3>식물 도감</h3>
+
+          <p>
+            몬스테라, 스킨답서스, 나비란 등
+            다양한 식물의 관리 방법을 확인해 보세요.
+          </p>
+
+          <span class="card-link">도감 보러 가기 →</span>
+
+        </a>
+
+        <a href="/roomplantlab-web/guide.html" class="card">
+
+          <span class="card-label">PLANT CARE</span>
+
+          <h3>증상별 해결 가이드</h3>
+
+          <p>
+            잎 변색, 갈변, 과습, 해충 등
+            식물 증상별 원인과 관리 방법을 알아보세요.
+          </p>
+
+          <span class="card-link">증상 확인하기 →</span>
+
+        </a>
+
+        <a href="/roomplantlab-web/book.html" class="card">
+
+          <span class="card-label">FREE E-BOOK</span>
+
+          <h3>무료 식물 전자책</h3>
+
+          <p>
+            물주기부터 분갈이까지 초보 식집사를 위한
+            식물 관리 방법을 무료로 읽어보세요.
+          </p>
+
+          <span class="card-link">전자책 읽기 →</span>
+
+        </a>
+
+        <a href="/roomplantlab-web/lab.html" class="card">
+
+          <span class="card-label">GROWTH STORY</span>
+
+          <h3>몬스테라 성장 연구소</h3>
+
+          <p>
+            직접 키운 몬스테라의 성장 과정과
+            분갈이 경험을 소개합니다.
+          </p>
+
+          <span class="card-link">성장 기록 보기 →</span>
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>영상으로 만나는 식물 이야기</h2>
+
+      <p class="section-description">
+        직접 키운 식물의 성장 과정과 분갈이 기록을 만나보세요.
+      </p>
+
+      <div class="sns">
+
+        <a href="https://www.instagram.com/roomplantlab/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Instagram ↗
+        </a>
+
+        <a href="https://www.youtube.com/@room_plant_lab"
+           target="_blank"
+           rel="noopener noreferrer">
+          YouTube ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="container">
+
+      <strong>roomplantlab</strong>
+
+      <p>초보 식집사를 위한 식물 관리 연구소</p>
+
+      <p>© 2026 roomplantlab. All rights reserved.</p>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
