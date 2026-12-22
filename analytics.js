@@ -35,7 +35,6 @@
   }
 
   function initializeGA4() {
-
     if (window.roomplantlabGA4Loaded) {
       return;
     }
@@ -57,7 +56,7 @@
     window.gtag("config", GA_ID, {
       send_page_view: true,
       allow_google_signals: false,
-      allow_ad_personalization_signals: false
+      allow_ad_personalization_signals: false,
     });
 
     const script = document.createElement("script");
@@ -69,25 +68,45 @@
       encodeURIComponent(GA_ID);
 
     document.head.appendChild(script);
-
+    const page = document.body.dataset.page || "";
+    if (/^plant-[a-z0-9-]+$/.test(page)) {
+      window.rplTrack("plant_detail_view", { rpl_content: page });
+    }
+    if (page === "book") window.rplTrack("ebook_open", { rpl_content: "book" });
   }
 
   // 향후 맞춤 이벤트 공통 함수
   window.rplTrack = function (eventName, parameters = {}) {
-
-    if (
-      !window.roomplantlabGA4Loaded ||
-      typeof window.gtag !== "function"
-    ) {
+    if (!window.roomplantlabGA4Loaded || typeof window.gtag !== "function") {
       return;
     }
 
-    window.gtag("event", eventName, parameters);
-
+    if (getConsent() === "rejected" || window["ga-disable-" + GA_ID]) return;
+    try {
+      window.gtag("event", eventName, parameters);
+    } catch (_) {
+      /* Keep interactions usable if analytics is blocked. */
+    }
   };
 
-  function showConsentBanner() {
+  // Shared by the brand home and the service. Never send the destination URL.
+  document.addEventListener(
+    "click",
+    function (event) {
+      const link = event.target.closest?.("a[href]");
+      if (!link) return;
+      const host = link.hostname.toLowerCase();
+      const page = document.body.dataset.page || "root";
+      if (/(^|\.)instagram\.com$/.test(host)) {
+        window.rplTrack("instagram_click", { rpl_content: page });
+      } else if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) {
+        window.rplTrack("youtube_click", { rpl_content: page });
+      }
+    },
+    true
+  );
 
+  function showConsentBanner() {
     if (document.getElementById("rpl-consent")) {
       return;
     }
@@ -96,10 +115,7 @@
 
     banner.id = "rpl-consent";
 
-    banner.setAttribute(
-      "aria-label",
-      "방문 통계 수집 동의"
-    );
+    banner.setAttribute("aria-label", "방문 통계 수집 동의");
 
     banner.innerHTML = `
       <div style="
@@ -199,7 +215,7 @@
       borderTop: "1px solid #e5e8eb",
       boxShadow: "0 -4px 24px rgba(0,0,0,0.08)",
       zIndex: "99999",
-      fontFamily: "inherit"
+      fontFamily: "inherit",
     });
 
     document.body.appendChild(banner);
@@ -207,37 +223,29 @@
     document
       .getElementById("rpl-accept")
       .addEventListener("click", function () {
-
         saveConsent("accepted");
 
         banner.remove();
 
         initializeGA4();
-
       });
 
     document
       .getElementById("rpl-reject")
       .addEventListener("click", function () {
-
         saveConsent("rejected");
 
         banner.remove();
 
         if (window.roomplantlabGA4Loaded) {
-
           window["ga-disable-" + GA_ID] = true;
 
           location.reload();
-
         }
-
       });
-
   }
 
   function addConsentSettings() {
-
     const footer = document.querySelector("footer");
 
     if (!footer) {
@@ -266,35 +274,23 @@
     button.addEventListener("click", showConsentBanner);
 
     footer.appendChild(button);
-
   }
 
   function start() {
-
     addConsentSettings();
 
     const consent = getConsent();
 
     if (consent === "accepted") {
-
       initializeGA4();
-
     } else if (consent !== "rejected") {
-
       showConsentBanner();
-
     }
-
   }
 
   if (document.readyState === "loading") {
-
     document.addEventListener("DOMContentLoaded", start);
-
   } else {
-
     start();
-
   }
-
 })();
